@@ -22,15 +22,13 @@ tools: ## Install the pinned toolchain
 	$(MISE) trust
 	$(MISE) install
 
+bootstrap: tools ## Bring up the local platform: Kind + Calico today; Argo CD + app-of-apps land in steps 1.6-1.7
+	@./scripts/bootstrap.sh
+
+destroy-local: ## Tear down the local Kind cluster
+	@./scripts/destroy-local.sh
+
 ## --- Not yet implemented — land with their GUIDE.md steps ---
-
-bootstrap: ## Bring up the local platform: Kind + Argo CD + app-of-apps (GUIDE.md step 1.4+)
-	@echo "make bootstrap: not implemented yet — see GUIDE.md Phase 1, steps 1.4-1.7." >&2
-	@exit 1
-
-destroy-local: ## Tear down the local Kind cluster (GUIDE.md step 1.4+)
-	@echo "make destroy-local: not implemented yet — see GUIDE.md Phase 1, step 1.4." >&2
-	@exit 1
 
 test: ## Run the test suite (GUIDE.md Phase 1 close / tests/e2e)
 	@echo "make test: not implemented yet — see GUIDE.md Phase 1, step 1.9 and tests/e2e." >&2
