@@ -15,7 +15,7 @@
 
 | Field | Value |
 |---|---|
-| **Current phase / next step** | **Phase 1 — step 1.1** |
+| **Current phase / next step** | **Phase 1 — step 1.4** |
 | Last completed phase | Phase 0 (2026-07-11) |
 | Cloud resources live | None (prohibited before Phase 6) |
 | AWS spend / project budget | $0.00 / $25.00 |
@@ -36,9 +36,9 @@
 **Goal:** fresh clone → `make bootstrap` → Kind + Argo CD + first synced workload.
 **Gate:** Phase 0 done. **Governing docs:** [stack](agents/stack.md) · [deployment-strategy](agents/deployment-strategy.md) · [repository](agents/repository.md) · [conventions](agents/conventions.md)
 
-- [ ] 1.1 **Repo goes live.** `git init`, initial commit, publish to GitHub, enable branch protection on `main` (PRs + checks required), add CODEOWNERS + PR template per [repository.md](agents/repository.md). *Verify:* direct push to `main` rejected.
-- [ ] 1.2 **Toolchain pinned.** `.mise.toml` with exact versions (kind, kubectl, helm, argocd, kustomize, kubeconform, kyverno, k6, go, uv, terraform, trivy, cosign, gitleaks…), editorconfig, linter configs. *Verify:* `mise install` on a clean machine yields all tools.
-- [ ] 1.3 **Makefile skeleton.** Targets `bootstrap`, `destroy-local`, `test`, `lint` (stubs fail loudly if unimplemented). *Verify:* `make lint` runs all static checks locally.
+- [x] 1.1 **Repo goes live.** `git init`, initial commit, publish to GitHub, enable branch protection on `main` (PRs + checks required), add CODEOWNERS + PR template per [repository.md](agents/repository.md). *Verify:* direct push to `main` rejected.
+- [x] 1.2 **Toolchain pinned.** `.mise.toml` with exact versions (kind, kubectl, helm, argocd, kustomize, kubeconform, kyverno, k6, go, uv, terraform, trivy, cosign, gitleaks…), editorconfig, linter configs. *Verify:* `mise install` on a clean machine yields all tools.
+- [x] 1.3 **Makefile skeleton.** Targets `bootstrap`, `destroy-local`, `test`, `lint` (stubs fail loudly if unimplemented). *Verify:* `make lint` runs all static checks locally.
 - [ ] 1.4 **Kind cluster definition.** Config: 1 control plane + 2 workers, port mappings for the Gateway, default CNI disabled; bootstrap installs Calico; cluster name `aiops-local`. *Verify:* `kubectl get nodes` shows 3 Ready nodes; a test NetworkPolicy actually blocks traffic.
 - [ ] 1.5 **Secret seeding.** `scripts/` seed from git-ignored `.env` (+ committed `.env.example`) per [security.md](agents/security.md). *Verify:* gitleaks clean; Secrets present in cluster.
 - [ ] 1.6 **Argo CD bootstrap + app-of-apps.** Pinned install, root Application, `gitops/{bootstrap,platform,workloads}` skeleton, namespace set from [architecture-overview.md](agents/architecture-overview.md). *Verify:* Argo self-manages (its own manifests sync from Git).
@@ -144,6 +144,9 @@ One line per phase completion, scope change, or accepted deviation (newest first
 
 | Date | Event |
 |---|---|
+| 2026-07-11 | Step 1.3 done: Makefile skeleton (`help`, `tools`, stubbed `bootstrap`/`destroy-local`/`test`, working `lint`). Every target run for real, including a deliberately broken manifest to prove `lint-manifests` actually catches errors. |
+| 2026-07-11 | Step 1.2 done: toolchain pinned via `.mise.toml` (17 tools, each validated with a real install); editorconfig + lint configs added; fixed real markdownlint findings across `agents/`. |
+| 2026-07-11 | Step 1.1 done: repo pushed to GitHub, branch protection on `main` verified (direct push rejected), CODEOWNERS + PR template added. |
 | 2026-07-11 | GUIDE.md restructured into step-by-step build plan; Phase 0 complete (CLAUDE.md, 19 planning docs, docs/ placeholders). |
 
 ## Maintenance rules
