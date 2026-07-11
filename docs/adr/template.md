@@ -1,7 +1,7 @@
 # NNNN — Title (imperative decision statement)
 
 - Status: proposed | accepted | superseded-by-NNNN
-- Relates to: agents/<doc>.md §<section>, milestone M<n>
+- Relates to: `agents/<doc>.md` §`<section>`, milestone `M<n>`
 
 ## Context
 
