@@ -1,0 +1,38 @@
+min_version = "2026.7.0"
+
+# Toolchain per agents/stack.md and GUIDE.md step 1.2.
+# Every version here is an exact pin, validated with `mise install`
+# before being committed. Bump deliberately; a version bump is a PR
+# like any other.
+#
+# Deliberately staying on a previous major line for three tools where
+# the next major has just shipped and ecosystem compatibility (Argo
+# CD Helm rendering, our signing flow, our load-test scripts) is
+# unverified. Revisit each at the milestone noted — bump is a one-line
+# PR once verified.
+[tools]
+kind        = "0.32.0"   # local Kubernetes (agents/stack.md)
+kubectl     = "1.35.6"
+helm        = "3.21.3"   # 4.x exists; staying on 3.x until Argo CD compat verified (Phase 2)
+argocd      = "3.4.5"    # CLI only; in-cluster version pinned in gitops/bootstrap (step 1.6)
+kustomize   = "5.8.1"
+kubeconform = "0.8.0"
+kyverno     = "1.18.2"   # kyverno CLI (policy testing); in-cluster version pinned in Phase 2
+k6          = "1.8.0"    # 2.x exists but is a new, still-stabilizing major; staying on 1.x (Phase 3)
+go          = "1.26.4"
+uv          = "0.11.27"  # also used to run uvx-based lint tools (yamllint) without a global pipx
+terraform   = "1.15.8"
+trivy       = "0.72.0"
+cosign      = "2.6.3"    # 3.x exists; staying on 2.x until the supply-chain flow is verified (Phase 3)
+gitleaks    = "8.30.0"
+
+golangci-lint = "2.6.2"  # Go linter (agents/conventions.md); no Go code yet, config is ready
+ruff          = "0.14.5" # Python linter/formatter (agents/conventions.md); no Python code yet
+
+"npm:markdownlint-cli2" = "0.23.0"
+
+# yamllint is intentionally NOT pinned here: its only mise backend is
+# `pipx:`, which requires a pre-existing pipx binary and would break
+# `mise install` on a clean machine (verified). Run it via
+# `uvx yamllint==1.38.0 ...` instead — uv is already pinned above and
+# uvx needs nothing else. See Makefile `lint` target.

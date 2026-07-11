@@ -1,0 +1,18 @@
+{
+  // Config for markdownlint-cli2 (see .mise.toml for pinned version).
+  // Base ruleset with two rules turned off to match agents/conventions.md:
+  "config": {
+    "default": true,
+    // "Markdown ... no hard line-wrapping" — long lines are intentional.
+    "MD013": false,
+    // Pipe-spacing style of table separator rows isn't part of our
+    // conventions; not worth reformatting every table in agents/ for it.
+    "MD060": false,
+    // First line must be H1 — false for .github/pull_request_template.md,
+    // which GitHub renders under the PR title (its de facto H1). MD025
+    // (single H1 per doc) stays on and is the rule that actually matters.
+    "MD041": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": [".git/**", "node_modules/**"]
+}
