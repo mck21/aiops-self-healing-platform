@@ -1,0 +1,58 @@
+# Secrets / local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig*
+!**/kubeconfig.example
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Go
+/apps/**/bin/
+*.exe
+*.test
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node (k6 tooling, if any)
+node_modules/
+
+# mise / asdf local overrides
+.mise.local.toml
+.tool-versions.local
+
+# Build / test artifacts
+dist/
+build/
+coverage/
+*.cover
+.coverage
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local scratch
+tmp/
+*.local.yaml
