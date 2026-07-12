@@ -14,7 +14,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/mck21/aiops-self-healing-platform.git
-    targetRevision: feat/step-1-6-argocd
+    targetRevision: main
     path: gitops/bootstrap/namespaces
   destination:
     server: https://kubernetes.default.svc
