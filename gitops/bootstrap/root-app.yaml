@@ -1,0 +1,30 @@
+# The app-of-apps root. Applied once, imperatively, by
+# scripts/bootstrap.sh — after this, Argo CD owns everything below it.
+#
+# Its source is a plain directory of Application manifests
+# (gitops/bootstrap/apps/). Argo CD syncs that directory like any other
+# source; because the files it finds are themselves Application
+# resources, syncing them creates/updates those child apps. That's the
+# whole "app-of-apps" pattern — one command boots the entire platform.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mck21/aiops-self-healing-platform.git
+    targetRevision: main
+    path: gitops/bootstrap/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

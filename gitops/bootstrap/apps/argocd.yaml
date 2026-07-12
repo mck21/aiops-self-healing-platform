@@ -1,0 +1,36 @@
+# Argo CD managing its own installation — the "self-managing" pattern
+# from agents/stack.md. scripts/bootstrap.sh installs Argo CD once,
+# imperatively (it has to exist before it can manage anything), using
+# this exact chart version and values file. Once the root app syncs
+# this Application, Argo CD recognizes its own Helm release as already
+# matching desired state and takes over: future upgrades to Argo CD's
+# version or config are a PR that changes this file, not a manual
+# `helm upgrade`.
+#
+# Two sources: the public argo-helm chart, and our own repo for the
+# values file the chart can't see on its own (Argo's "multiple sources"
+# feature, referenced via the $values alias).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+      targetRevision: 10.1.3
+      helm:
+        valueFiles:
+          - $values/gitops/bootstrap/argocd-values.yaml
+    - repoURL: https://github.com/mck21/aiops-self-healing-platform.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

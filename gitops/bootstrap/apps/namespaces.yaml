@@ -1,0 +1,24 @@
+# The rest of the namespace set from agents/architecture-overview.md,
+# genuinely GitOps-managed (unlike the argocd namespace, which has to
+# exist before Argo CD does and is created imperatively in
+# scripts/bootstrap.sh). These namespaces sit empty until their owning
+# phase deploys into them (platform-observability: Phase 2,
+# platform-gateway: Phase 2, platform-policy: Phase 2,
+# platform-secrets: Phase 6, apps-demo: Phase 3, aiops: Phase 4-5).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: namespaces
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mck21/aiops-self-healing-platform.git
+    targetRevision: main
+    path: gitops/bootstrap/namespaces
+  destination:
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

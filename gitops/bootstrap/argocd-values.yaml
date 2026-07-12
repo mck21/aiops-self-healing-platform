@@ -1,0 +1,37 @@
+# Helm values for the argo-cd chart (argoproj/argo-helm, pinned in
+# gitops/bootstrap/apps/argocd.yaml). Local environment only for now —
+# per-environment values split happens when Phase 6 introduces a real
+# second environment (agents/environments.md).
+#
+# Sized for a laptop-scale Kind cluster, not the chart's HA-oriented
+# defaults. Dex (SSO) and the notifications controller are disabled —
+# neither is needed yet and both are easy to turn on later.
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+server:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+repoServer:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
