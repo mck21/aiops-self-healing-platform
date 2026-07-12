@@ -4,7 +4,7 @@ This file explains every step of [`GUIDE.md`](GUIDE.md) in plain language, like 
 
 **This file is updated every time a step is completed or the plan changes** — re-read the relevant section if you're jumping back in.
 
-**Progress:** Phase 1, step 1.5 is next. Steps 1.1–1.4 are done (marked ✅ below).
+**Progress:** Phase 1, step 1.6 is next. Steps 1.1–1.5 are done (marked ✅ below).
 
 ## Quick glossary (things you'll see a lot)
 
@@ -34,9 +34,9 @@ This file explains every step of [`GUIDE.md`](GUIDE.md) in plain language, like 
 
 **1.4 — Kind cluster + Calico.** ✅ "Kind" (Kubernetes IN Docker) spins up a *real*, working 3-node Kubernetes cluster using Docker containers pretending to be servers — completely free, on your laptop. Kubernetes needs a CNI (networking plugin); we chose Calico instead of Kind's built-in one because Calico can actually *enforce* NetworkPolicy rules (firewall rules between pods), which matters a lot for security later — Kind's default CNI silently ignores those rules. We proved it works: created two test pods, confirmed they could talk to each other, blocked them with a policy, and confirmed the block actually took effect.
 
-**1.5 — Secret seeding.** ⬜ *Next.* Apps need secrets (passwords, API keys), but secrets must never be committed to Git. This step adds a script that reads secrets from a private file on your machine (`.env`, which Git is told to ignore) and loads them into the cluster as Kubernetes Secrets.
+**1.5 — Secret seeding.** ✅ Apps need secrets (passwords, API keys), but secrets must never be committed to Git. We added a script that reads secrets from a private file on your machine (`.env`, which Git is told to ignore) and loads them into the cluster as Kubernetes Secrets — one per app that needs one. Values you haven't filled in yet are safely skipped instead of breaking the script. While testing this for real, we caught a bug where two secrets sharing one name would have overwritten each other — fixed it before it ever touched the cluster.
 
-**1.6 — Argo CD bootstrap + app-of-apps.** ⬜ Argo CD is the tool that makes this project "GitOps": instead of us running `kubectl apply` by hand, Argo CD continuously watches our Git repo and automatically updates the cluster to match it. The "app-of-apps" pattern means one root config points to every other app, so one command can boot the *entire* platform.
+**1.6 — Argo CD bootstrap + app-of-apps.** ⬜ *Next.* Argo CD is the tool that makes this project "GitOps": instead of us running `kubectl apply` by hand, Argo CD continuously watches our Git repo and automatically updates the cluster to match it. The "app-of-apps" pattern means one root config points to every other app, so one command can boot the *entire* platform.
 
 **1.7 — Hello workload via GitOps.** ⬜ We deploy one tiny test app through Argo CD to prove the GitOps loop really works — including "self-healing": if someone manually edits the app with `kubectl`, Argo CD notices the drift and reverts it back to match Git within minutes.
 

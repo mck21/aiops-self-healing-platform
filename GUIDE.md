@@ -15,7 +15,7 @@
 
 | Field | Value |
 |---|---|
-| **Current phase / next step** | **Phase 1 — step 1.5** |
+| **Current phase / next step** | **Phase 1 — step 1.6** |
 | Last completed phase | Phase 0 (2026-07-11) |
 | Cloud resources live | None (prohibited before Phase 6) |
 | AWS spend / project budget | $0.00 / $25.00 |
@@ -40,7 +40,7 @@
 - [x] 1.2 **Toolchain pinned.** `.mise.toml` with exact versions (kind, kubectl, helm, argocd, kustomize, kubeconform, kyverno, k6, go, uv, terraform, trivy, cosign, gitleaks…), editorconfig, linter configs. *Verify:* `mise install` on a clean machine yields all tools.
 - [x] 1.3 **Makefile skeleton.** Targets `bootstrap`, `destroy-local`, `test`, `lint` (stubs fail loudly if unimplemented). *Verify:* `make lint` runs all static checks locally.
 - [x] 1.4 **Kind cluster definition.** Config: 1 control plane + 2 workers, port mappings for the Gateway, default CNI disabled; bootstrap installs Calico; cluster name `aiops-local`. *Verify:* `kubectl get nodes` shows 3 Ready nodes; a test NetworkPolicy actually blocks traffic.
-- [ ] 1.5 **Secret seeding.** `scripts/` seed from git-ignored `.env` (+ committed `.env.example`) per [security.md](agents/security.md). *Verify:* gitleaks clean; Secrets present in cluster.
+- [x] 1.5 **Secret seeding.** `scripts/` seed from git-ignored `.env` (+ committed `.env.example`) per [security.md](agents/security.md). *Verify:* gitleaks clean; Secrets present in cluster.
 - [ ] 1.6 **Argo CD bootstrap + app-of-apps.** Pinned install, root Application, `gitops/{bootstrap,platform,workloads}` skeleton, namespace set from [architecture-overview.md](agents/architecture-overview.md). *Verify:* Argo self-manages (its own manifests sync from Git).
 - [ ] 1.7 **Hello workload via GitOps.** Minimal deployment synced from `gitops/workloads/`, labels per [conventions.md](agents/conventions.md). *Verify:* reachable via port-forward; `kubectl edit` of it is reverted by self-heal ≤ 5 min.
 - [ ] 1.8 **CI v1.** Workflow: markdownlint, yamllint, gitleaks, `kustomize build` + kubeconform on all overlays. Actions SHA-pinned. *Verify:* green on a no-op PR; red on an intentionally broken manifest PR (then close it).
@@ -144,6 +144,7 @@ One line per phase completion, scope change, or accepted deviation (newest first
 
 | Date | Event |
 |---|---|
+| 2026-07-12 | Step 1.5 done: secret seeding (`.env.example`, `scripts/seed-secrets.sh`) wired into `bootstrap.sh`. Caught and fixed a real bug pre-run (two secrets colliding on one Secret name, second write silently erasing the first) before it ever touched the cluster. Verified against the live cluster: missing-`.env` failure, all-placeholder skip, real creation with both keys of the shared Secret intact, idempotent re-run, and an actual value update. |
 | 2026-07-11 | Step 1.4 done: local Kind cluster (`aiops-local`, 1 CP + 2 workers) live with Calico as CNI. `make bootstrap`/`make destroy-local` run for real (create, idempotent re-run, teardown, idempotent re-teardown); NetworkPolicy enforcement proven with a real blocked-traffic assertion, committed as `tests/e2e/networkpolicy-enforcement.sh`. Cluster is currently live for the next steps. |
 | 2026-07-11 | Step 1.3 done: Makefile skeleton (`help`, `tools`, stubbed `bootstrap`/`destroy-local`/`test`, working `lint`). Every target run for real, including a deliberately broken manifest to prove `lint-manifests` actually catches errors. |
 | 2026-07-11 | Step 1.2 done: toolchain pinned via `.mise.toml` (17 tools, each validated with a real install); editorconfig + lint configs added; fixed real markdownlint findings across `agents/`. |
