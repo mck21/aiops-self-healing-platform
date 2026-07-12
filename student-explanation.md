@@ -4,7 +4,7 @@ This file explains every step of [`GUIDE.md`](GUIDE.md) in plain language, like 
 
 **This file is updated every time a step is completed or the plan changes** — re-read the relevant section if you're jumping back in.
 
-**Progress:** Phase 1, step 1.6 is next. Steps 1.1–1.5 are done (marked ✅ below).
+**Progress:** Phase 1, step 1.7 is next. Steps 1.1–1.6 are done (marked ✅ below).
 
 ## Quick glossary (things you'll see a lot)
 
@@ -36,9 +36,9 @@ This file explains every step of [`GUIDE.md`](GUIDE.md) in plain language, like 
 
 **1.5 — Secret seeding.** ✅ Apps need secrets (passwords, API keys), but secrets must never be committed to Git. We added a script that reads secrets from a private file on your machine (`.env`, which Git is told to ignore) and loads them into the cluster as Kubernetes Secrets — one per app that needs one. Values you haven't filled in yet are safely skipped instead of breaking the script. While testing this for real, we caught a bug where two secrets sharing one name would have overwritten each other — fixed it before it ever touched the cluster.
 
-**1.6 — Argo CD bootstrap + app-of-apps.** ⬜ *Next.* Argo CD is the tool that makes this project "GitOps": instead of us running `kubectl apply` by hand, Argo CD continuously watches our Git repo and automatically updates the cluster to match it. The "app-of-apps" pattern means one root config points to every other app, so one command can boot the *entire* platform.
+**1.6 — Argo CD bootstrap + app-of-apps.** ✅ Argo CD is the tool that makes this project "GitOps": instead of us running `kubectl apply` by hand, Argo CD continuously watches our Git repo and automatically updates the cluster to match it. The "app-of-apps" pattern means one root config points to every other app, so one command can boot the *entire* platform. We even made Argo CD manage *itself* the same way — a neat trick where it treats its own installation as just another thing to keep in sync with Git. We proved self-healing for real: manually broke a setting Argo CD manages, and watched it get automatically fixed back within about 20 seconds. Along the way we hit a very "real infrastructure" problem — testing GitOps requires the code to actually exist on GitHub first, not just on your laptop, so we had to push a branch and temporarily point Argo CD at it to verify things before switching back.
 
-**1.7 — Hello workload via GitOps.** ⬜ We deploy one tiny test app through Argo CD to prove the GitOps loop really works — including "self-healing": if someone manually edits the app with `kubectl`, Argo CD notices the drift and reverts it back to match Git within minutes.
+**1.7 — Hello workload via GitOps.** ⬜ *Next.* We deploy one tiny test app through Argo CD to prove the GitOps loop really works end-to-end for an actual application, not just Argo CD's own setup.
 
 **1.8 — CI v1.** ⬜ CI (Continuous Integration) means GitHub automatically runs checks on every Pull Request, catching mistakes before they reach `main`. We wire up checks for Markdown, YAML, secrets, and Kubernetes manifests, and make them a required check to merge.
 

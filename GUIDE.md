@@ -15,7 +15,7 @@
 
 | Field | Value |
 |---|---|
-| **Current phase / next step** | **Phase 1 — step 1.6** |
+| **Current phase / next step** | **Phase 1 — step 1.7** |
 | Last completed phase | Phase 0 (2026-07-11) |
 | Cloud resources live | None (prohibited before Phase 6) |
 | AWS spend / project budget | $0.00 / $25.00 |
@@ -41,7 +41,7 @@
 - [x] 1.3 **Makefile skeleton.** Targets `bootstrap`, `destroy-local`, `test`, `lint` (stubs fail loudly if unimplemented). *Verify:* `make lint` runs all static checks locally.
 - [x] 1.4 **Kind cluster definition.** Config: 1 control plane + 2 workers, port mappings for the Gateway, default CNI disabled; bootstrap installs Calico; cluster name `aiops-local`. *Verify:* `kubectl get nodes` shows 3 Ready nodes; a test NetworkPolicy actually blocks traffic.
 - [x] 1.5 **Secret seeding.** `scripts/` seed from git-ignored `.env` (+ committed `.env.example`) per [security.md](agents/security.md). *Verify:* gitleaks clean; Secrets present in cluster.
-- [ ] 1.6 **Argo CD bootstrap + app-of-apps.** Pinned install, root Application, `gitops/{bootstrap,platform,workloads}` skeleton, namespace set from [architecture-overview.md](agents/architecture-overview.md). *Verify:* Argo self-manages (its own manifests sync from Git).
+- [x] 1.6 **Argo CD bootstrap + app-of-apps.** Pinned install, root Application, `gitops/{bootstrap,platform,workloads}` skeleton, namespace set from [architecture-overview.md](agents/architecture-overview.md). *Verify:* Argo self-manages (its own manifests sync from Git).
 - [ ] 1.7 **Hello workload via GitOps.** Minimal deployment synced from `gitops/workloads/`, labels per [conventions.md](agents/conventions.md). *Verify:* reachable via port-forward; `kubectl edit` of it is reverted by self-heal ≤ 5 min.
 - [ ] 1.8 **CI v1.** Workflow: markdownlint, yamllint, gitleaks, `kustomize build` + kubeconform on all overlays. Actions SHA-pinned. *Verify:* green on a no-op PR; red on an intentionally broken manifest PR (then close it).
 - [ ] 1.9 **Phase close.** `make destroy-local && make bootstrap` twice; record cold bootstrap time (≤ 30 min) in `docs/implementation/m1-*.md`; verify every [M1 DoD](agents/milestones.md) item; tag `v0.1.0`; update snapshot + change log.
@@ -144,6 +144,7 @@ One line per phase completion, scope change, or accepted deviation (newest first
 
 | Date | Event |
 |---|---|
+| 2026-07-12 | Step 1.6 done: Argo CD installed via Helm (self-managing — it manages its own release from `gitops/bootstrap/apps/argocd.yaml`), app-of-apps root wired up, full namespace set from `architecture-overview.md` created via GitOps. Root/argocd/namespaces Applications all Synced+Healthy against a real pushed branch (main isn't merged yet, so full end-to-end proof needed the documented "point Argo at your branch, verify, switch back" inner loop). Self-heal proven for real: manually corrupted a namespace label, Argo reverted it in ~20s. |
 | 2026-07-12 | Step 1.5 done: secret seeding (`.env.example`, `scripts/seed-secrets.sh`) wired into `bootstrap.sh`. Caught and fixed a real bug pre-run (two secrets colliding on one Secret name, second write silently erasing the first) before it ever touched the cluster. Verified against the live cluster: missing-`.env` failure, all-placeholder skip, real creation with both keys of the shared Secret intact, idempotent re-run, and an actual value update. |
 | 2026-07-11 | Step 1.4 done: local Kind cluster (`aiops-local`, 1 CP + 2 workers) live with Calico as CNI. `make bootstrap`/`make destroy-local` run for real (create, idempotent re-run, teardown, idempotent re-teardown); NetworkPolicy enforcement proven with a real blocked-traffic assertion, committed as `tests/e2e/networkpolicy-enforcement.sh`. Cluster is currently live for the next steps. |
 | 2026-07-11 | Step 1.3 done: Makefile skeleton (`help`, `tools`, stubbed `bootstrap`/`destroy-local`/`test`, working `lint`). Every target run for real, including a deliberately broken manifest to prove `lint-manifests` actually catches errors. |
