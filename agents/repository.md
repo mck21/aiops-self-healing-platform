@@ -8,7 +8,7 @@
 
 Directories are created at the milestone that first needs them (see maturity table in [modules.md](modules.md)); only `agents/` and `docs/` exist at M0.
 
-```
+```text
 /
 ├── CLAUDE.md                  # Operating manual for sessions
 ├── GUIDE.md                   # Step-by-step build plan + status tracking (execution order)
