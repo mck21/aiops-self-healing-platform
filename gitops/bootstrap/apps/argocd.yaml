@@ -25,7 +25,7 @@ spec:
         valueFiles:
           - $values/gitops/bootstrap/argocd-values.yaml
     - repoURL: https://github.com/mck21/aiops-self-healing-platform.git
-      targetRevision: main
+      targetRevision: feat/step-1-6-argocd
       ref: values
   destination:
     server: https://kubernetes.default.svc
