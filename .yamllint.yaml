@@ -1,0 +1,21 @@
+# yamllint config — invoked via `uvx yamllint==<pinned>` (see .mise.toml).
+# Base: default ruleset, relaxed where Kubernetes/Helm-values YAML
+# conventions legitimately diverge from generic YAML style.
+extends: default
+
+rules:
+  document-start: disable # k8s manifests don't use `---` at file start
+  line-length:
+    max: 200               # long annotation/selector values are normal in k8s YAML
+    allow-non-breakable-words: true
+  truthy:
+    check-keys: false      # `on:` in GitHub Actions workflows is a key, not a value
+  comments:
+    min-spaces-from-content: 1
+  braces:
+    max-spaces-inside: 1   # allow `{ }` flow mappings common in k8s one-liners
+  brackets:
+    max-spaces-inside: 1
+
+ignore: |
+  .mise.toml

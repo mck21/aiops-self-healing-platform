@@ -57,7 +57,8 @@ Infrastructure is a session, not a state. Anything billable at rest must justify
 
 ## Controls
 
-**Preventive**
+### Preventive
+
 - No cloud code exists before M6; no persistent environments, ever.
 - Network module cannot create NAT gateways; instance types constrained by allowlist variable; spot default.
 - GHCR over ECR; nip.io over Route53; NLB over ALB; in-cluster MinIO/Redis over managed services.
@@ -65,12 +66,14 @@ Infrastructure is a session, not a state. Anything billable at rest must justify
 - infracost diff on every Terraform PR; steady-state increases require editing this file same-PR.
 - LLM: prompt caching, Haiku routing, fixture mocks in CI, hard caps in code, provider-side spend limit.
 
-**Detective**
+### Detective
+
 - AWS Budgets alerts (50/80/100% of $10); billing console check as part of every session close.
 - Per-session cost capture (Cost Explorer) recorded in `docs/implementation/`; monthly one-line spend log.
 - `aiops-operations` dashboard tracks LLM tokens/spend against caps.
 
-**Corrective**
+### Corrective
+
 - `make cloud-down` (terraform destroy) with failure-path trap in every session script.
 - `make sweep`: enumerates the account for billable leftovers (EKS, EC2, LB, EBS, EIP, untagged/expired-TTL resources) and fails loudly; run after every session and on budget alerts.
 - Kill switch analog for spend: revoking the Anthropic key is a documented one-step action.
