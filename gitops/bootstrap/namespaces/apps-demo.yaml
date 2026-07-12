@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: apps-demo
+  labels:
+    app.kubernetes.io/name: apps-demo
+    app.kubernetes.io/instance: apps-demo
+    app.kubernetes.io/component: namespace
+    app.kubernetes.io/part-of: aiops-self-healing-platform
+    app.kubernetes.io/managed-by: argocd
