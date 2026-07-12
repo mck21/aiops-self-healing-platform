@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Bring up the local platform. Called by `make bootstrap`.
 #
-# Current scope (GUIDE.md Phase 1): Kind cluster + Calico CNI only.
-# Secret seeding (step 1.5), Argo CD + app-of-apps (step 1.6), and the
-# hello workload (step 1.7) land in later steps and extend this script
-# in place — see agents/deployment-strategy.md for the full sequence.
+# Current scope (GUIDE.md Phase 1): Kind cluster, Calico CNI, secret
+# seeding. Argo CD + app-of-apps (step 1.6) and the hello workload
+# (step 1.7) land in later steps and extend this script in place —
+# see agents/deployment-strategy.md for the full sequence.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -57,5 +57,7 @@ log "Waiting for Calico to become ready"
 log "Waiting for all nodes to report Ready"
 "${RUN[@]}" kubectl wait --for=condition=Ready nodes --all --timeout=180s
 
-log "Bootstrap (Kind + Calico) complete. Nodes:"
+"${ROOT_DIR}/scripts/seed-secrets.sh"
+
+log "Bootstrap (Kind + Calico + secrets) complete. Nodes:"
 "${RUN[@]}" kubectl get nodes
